@@ -1,0 +1,30 @@
+{
+ "id": "/visor-3d/panell/",
+ "name": "Panell de control dels pobles",
+ "short_name": "Panell 3D",
+ "description": "Gestió dels pobles en 3D.",
+ "lang": "ca",
+ "start_url": "./panell/",
+ "scope": "./panell/",
+ "display": "standalone",
+ "background_color": "#f3f5fb",
+ "theme_color": "#1f45ad",
+ "icons": [
+  {
+   "src": "icona-panell-192.png?i=1",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icona-panell-512.png?i=1",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icona-panell-mask-512.png?i=1",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
