@@ -1,0 +1,30 @@
+{
+ "id": "/visor-3d/",
+ "name": "Casserres en 3D",
+ "short_name": "Casserres 3D",
+ "description": "El poble de Casserres en 3D, per recórrer-lo des de l'aire, a peu o amb dron.",
+ "lang": "ca",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1c1638",
+ "theme_color": "#1f45a8",
+ "icons": [
+  {
+   "src": "icona-192.png?i=3",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icona-512.png?i=3",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icona-mask-512.png?i=3",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
