@@ -78,7 +78,7 @@ async function pont(q){const h=new Headers(q.headers),o={method:q.method,headers
  h.set('Authorization','Bearer '+sol);const r=await demana(q.url,o);if(r.status!==401&&r.status!==403)return r;h.delete('Authorization');return demana(q.url,o)}
 self.addEventListener('fetch',e=>{const q=e.request,u=q.url;if(NOMS.test(u))return e.respondWith(pont(q));if(q.method!=='GET')return;
  if(CRU.test(u))return e.respondWith(textos(q,u.split(/[?#]/)[0].replace(CRU,'')));
- if(!u.startsWith(ARREL))return;if(q.mode==='navigate')return e.respondWith(pagina(e));
+ if(!u.startsWith(ARREL)||u.startsWith(ARREL+'convidats/'))return;if(q.mode==='navigate')return e.respondWith(pagina(e));
  const f=cami(u);if(!MEUS.test(f))e.respondWith(peca(e,f).catch(()=>Response.error()))});
 
 // el poble ja és obert (instala.js): aquesta versió és sencera i es treu el que ja no és de cap versió vigent
