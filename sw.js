@@ -11,6 +11,8 @@ const demana=async(u,o)=>{const m=NOMS.exec(u);if(!m)return fetch(u,o);const amb
 const ARREL=new URL('./',self.location).href,MAG='porta-3d',LIMIT=5000,MUT=25000;
 // fitxers d'aquesta carpeta pública: no surten mai del repositori privat (el manifest i les icones els llegeix el sistema, sense clau)
 const MEUS=/^(sw\.js|porta\.js|clau\.js|(app|panell)\.webmanifest|icona-(panell-)?(192|512|mask-512|apple-180)\.png)$/;
+// pobles públics (public/) i còpies per a convidats (convidats/, convidats-<poble>/): es demanen directament al web, sense clau
+const OBERT=/^(public|convidats(-[a-z0-9-]+)?)\//;
 const TIPUS={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=utf-8',json:'application/json',jpg:'image/jpeg',png:'image/png',svg:'image/svg+xml',css:'text/css',mp3:'audio/mpeg',wasm:'application/wasm',txt:'text/plain; charset=utf-8',webmanifest:'application/manifest+json'};
 const tipus=f=>TIPUS[f.split('.').pop()]||'application/octet-stream',cau=()=>caches.open(MAG),text=async r=>r?r.text():'';
 class Clau extends Error{}
@@ -78,7 +80,7 @@ async function pont(q){const h=new Headers(q.headers),o={method:q.method,headers
  h.set('Authorization','Bearer '+sol);const r=await demana(q.url,o);if(r.status!==401&&r.status!==403)return r;h.delete('Authorization');return demana(q.url,o)}
 self.addEventListener('fetch',e=>{const q=e.request,u=q.url;if(NOMS.test(u))return e.respondWith(pont(q));if(q.method!=='GET')return;
  if(CRU.test(u))return e.respondWith(textos(q,u.split(/[?#]/)[0].replace(CRU,'')));
- if(!u.startsWith(ARREL)||u.startsWith(ARREL+'convidats/'))return;if(q.mode==='navigate')return e.respondWith(pagina(e));
+ if(!u.startsWith(ARREL)||OBERT.test(cami(u)))return;if(q.mode==='navigate')return e.respondWith(pagina(e));
  const f=cami(u);if(!MEUS.test(f))e.respondWith(peca(e,f).catch(()=>Response.error()))});
 
 // el poble ja és obert (instala.js): aquesta versió és sencera i es treu el que ja no és de cap versió vigent
